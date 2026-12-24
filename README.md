@@ -1,81 +1,50 @@
-# AI Medical Handwriting Recognition System
+# AI Medical Handwriting Recognition
 
-This project is a Deep Learning-based application designed to recognize and decipher doctors' handwriting, specifically focusing on medicine names. It utilizes a Convolutional Neural Network (CNN) to classify handwritten text images into specific medicine categories.
+A computer vision learning project that classifies images of handwritten medicine names into known categories. It uses a CNN and a desktop interface for image and video input.
 
-##  Project Overview
+This is a **closed-set image classifier**, not full prescription OCR or a clinical decision system. Predictions must never be used to prescribe, dispense or verify medication.
 
-The system automates the process of reading handwritten medical prescriptions. It includes modules for training a model on handwriting datasets, evaluating its performance, and a user-friendly GUI for real-time or file-based prediction.
+## Features
 
-##  Key Features
+- 128 × 128 RGB image preprocessing and CNN training using TensorFlow/Keras.
+- Training-time rotation, shifting, shearing and zoom augmentation.
+- Single-image prediction with class confidence.
+- Image/video prediction interface with top-three candidate labels and CSV logging.
 
-*   **Deep Learning Model**: Custom CNN architecture trained on handwriting datasets.
-*   **Real-time Recognition**: Capability to recognize handwriting from live video feeds or video files.
-*   **Image Prediction**: Upload static images of handwritten text for instant identification.
-*   **User-friendly GUI**: Built with Tkinter for easy interaction (upload images/videos).
-*   **Logging System**: Automatically logs predictions with timestamps and confidence scores to a CSV file.
-*   **Confidence Scoring**: Displays the top 3 likely matches with their probability scores.
-
-##  Tools & Technologies Used
-
-*   **Language**: Python
-*   **Deep Learning Framework**: TensorFlow / Keras
-*   **Computer Vision**: OpenCV (`cv2`)
-*   **Data Handling**: Pandas, NumPy
-*   **GUI**: Tkinter
-*   **Image Processing**: Pillow (PIL)
-
-##  Project Structure
-
-*   `index.py`: The main script for training the CNN model. It loads data, augments it, trains the model, and saves it as `doctor_handwriting_model.keras`.
-*   `live_camera_dedection.py`: A comprehensive GUI application that allows users to select images or videos for prediction using the trained model. It also handles logging.
-*   `result.py`: A streamlined GUI specifically for uploading single images and getting immediate predictions with confidence scores.
-*   `Training/`, `Testing/`, `Validation/`: Directories containing the dataset images and their corresponding CSV labels.
-*   `captured_log.csv`: Stores the history of predictions made by the system.
-*   `captured_images/`: Stores processed images from predictions.
-
-##  How to Use
-
-### 1. Prerequisites
-Ensure you have Python installed. You will need the following libraries:
+## Run locally
 
 ```bash
-pip install tensorflow pandas numpy opencv-python pillow
+git clone https://github.com/abhishek1kr/AI_medical_handwriting_Recognition.git
+cd AI_medical_handwriting_Recognition
+python -m venv .venv
 ```
 
-### 2. Training the Model
-If you want to retrain the model or train it from scratch:
-1.  Ensure your data is placed correctly in the `Training`, `Validation`, and `Testing` folders.
-2.  Run the training script:
-    ```bash
-    python index.py
-    ```
-    This will generate the `doctor_handwriting_model.keras` file.
+Activate the environment: Windows PowerShell: `.\.venv\Scripts\Activate.ps1`; macOS/Linux: `source .venv/bin/activate`.
 
-### 3. Running Predictions
-To use the application for recognizing handwriting:
-
-**Option A: Comprehensive Dashboard (Image & Video)**
 ```bash
-python live_camera_dedection.py
+python -m pip install tensorflow pandas numpy opencv-python pillow
 ```
-*   Select "Select Image" to choose a `.jpg` or `.png` file.
-*   Select "Select Video" to process a video file.
-*   Results are shown in a popup and logged to CSV.
 
-**Option B: Simple Image Checker**
-```bash
-python result.py
+Tkinter must be available in the Python installation. The prediction scripts expect `doctor_handwriting_model.keras` and `Training/training_labels.csv` in the repository layout.
+
+- `python result.py` — Single-image prediction GUI.
+- `python live_camera_dedection.py` — Image/video prediction interface.
+- `python index.py` — Train and evaluate a CNN using the dataset layout below.
+
+## Dataset layout
+
+```text
+Training/training_words/       Training/training_labels.csv
+Validation/validation_words/   Validation/validation_labels.csv
+Testing/testing_words/         Testing/testing_labels.csv
 ```
-*   Click "Upload Image".
-*   The predicted medicine name and confidence level will be displayed on the screen.
 
-##  Benefits
+Each labels CSV uses the columns `IMAGE` and `MEDICINE_NAME`. Training and inference must use the same class mapping. The prediction interface logs captured images and confidence scores locally; use non-sensitive samples and never commit real patient information.
 
-*   **Error Reduction**: Helps pharmacists and patients accurately interpret unclear handwriting, reducing medication errors.
-*   **Digitization**: Facilitates the digitization of physical medical records.
-*   **Efficiency**: SPEEDS up the prescription processing workflow in pharmacies.
-*   **Accessibility**: Makes medical information more accessible to patients who struggle to read prescriptions.
+## Evaluation
 
-##  Logs & Outputs
-*   **Logs**: Check `captured_log.csv` for a history of all predictions made, including the top 3 guesses and their confidence.
-*   **Snapshots**: Analyzed frames are saved in the `captured_images` folder for review.
+Report top-1 accuracy, top-3 accuracy and per-class precision/recall on a held-out test set. Confidence scores do not establish clinical reliability. Real-world handwriting, unseen medicine names and poor image quality can cause incorrect predictions.
+
+## Stack
+
+Python · TensorFlow/Keras · OpenCV · NumPy · Pandas · Pillow · Tkinter
