@@ -41,6 +41,18 @@ Testing/testing_words/         Testing/testing_labels.csv
 
 Each labels CSV uses the columns `IMAGE` and `MEDICINE_NAME`. Training and inference must use the same class mapping. The prediction interface logs captured images and confidence scores locally; use non-sensitive samples and never commit real patient information.
 
+## Dataset summary
+
+The checked-in label files contain 4,680 labelled records across 78 medicine-name classes. The splits are balanced by class:
+
+| Split | Labelled records | Records per class |
+|---|---:|---:|
+| Training | 3,120 | 40 |
+| Validation | 780 | 10 |
+| Testing | 780 | 10 |
+
+These counts describe label manifests, not prediction accuracy. Validation and testing have identical filename/label manifests; a spot check found different image file contents. Full cross-split duplicate checking is still needed before calling the test set independent.
+
 ## Evaluation
 
 Report top-1 accuracy, top-3 accuracy and per-class precision/recall on a held-out test set. Confidence scores do not establish clinical reliability. Real-world handwriting, unseen medicine names and poor image quality can cause incorrect predictions.
