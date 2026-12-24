@@ -51,11 +51,25 @@ The checked-in label files contain 4,680 labelled records across 78 medicine-nam
 | Validation | 780 | 10 |
 | Testing | 780 | 10 |
 
-These counts describe label manifests, not prediction accuracy. Validation and testing have identical filename/label manifests; a spot check found different image file contents. Full cross-split duplicate checking is still needed before calling the test set independent.
+These counts describe label manifests, not prediction accuracy. Exact-byte SHA-256 checks found 21 unique image hashes shared between training and testing, and 11 between validation and testing. The evaluation below excludes test duplicates and exact overlaps with either split. Similar but non-identical images may still exist.
 
 ## Evaluation
 
-Report top-1 accuracy, top-3 accuracy and per-class precision/recall on a held-out test set. Confidence scores do not establish clinical reliability. Real-world handwriting, unseen medicine names and poor image quality can cause incorrect predictions.
+The checked-in CNN was evaluated on 24 December 2026 using TensorFlow 2.22.1 on CPU, 128 × 128 RGB inputs scaled to [0, 1], and the sorted training-label mapping used by the inference scripts. No model retraining was performed.
+
+| Metric | Full test manifest (780) | Exact-deduplicated test subset (715) |
+|---|---:|---:|
+| Top-1 accuracy | 63.46% | **63.22%** |
+| Top-3 accuracy | 76.41% | **75.94%** |
+| Macro F1 | 62.36% | 61.72% |
+| Macro precision | 66.77% | 66.21% |
+| Macro recall | 63.46% | 62.93% |
+
+65 test records were excluded by filtering exact duplicates within the test set and byte-identical matches with training or validation. The deduplicated result is the more conservative benchmark; it does not prove that the dataset is writer-independent or free of near-duplicates.
+
+Reproduce with `python evaluate_saved_model.py` after installing the dependencies above. See [evaluation script](evaluate_saved_model.py) and [raw results](evaluation_results.json).
+
+Confidence scores do not establish clinical reliability. Real-world handwriting, unseen medicine names and poor image quality can cause incorrect predictions.
 
 ## Stack
 
