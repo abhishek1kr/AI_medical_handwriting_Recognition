@@ -1,0 +1,24 @@
+{
+  "tensorflow_version": "2.22.1",
+  "model_sha256": "7eb4735353ace4cd322172556ad12fb9800aa9ce45282011388ff6cd2a8d090f",
+  "all_test": {
+    "n": 780,
+    "correct": 495,
+    "top1_accuracy": 0.6346153846153846,
+    "top3_accuracy": 0.764102564102564,
+    "macro_f1": 0.6236127778779754,
+    "macro_precision": 0.6677273556097576,
+    "macro_recall": 0.6346153846153847
+  },
+  "exact_dedup_test": {
+    "n": 715,
+    "correct": 452,
+    "top1_accuracy": 0.6321678321678321,
+    "top3_accuracy": 0.7594405594405594,
+    "macro_f1": 0.6171807709172195,
+    "macro_precision": 0.6621144917218387,
+    "macro_recall": 0.6292785917785918
+  },
+  "excluded_exact_duplicate_or_overlap": 65,
+  "classes": 78
+}
